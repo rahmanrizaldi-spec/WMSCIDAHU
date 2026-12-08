@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#062b23">
 <meta name="description" content="WMS CIDAHU - Warehouse Management System KINO PIA 100">
+<meta name="application-name" content="WMS CIDAHU">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="WMS CIDAHU">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <title>WMS CIDAHU | PIA 100 KINO</title>
 <style>
 *{box-sizing:border-box}
@@ -49,5 +56,16 @@ body{font-family:Arial,Helvetica,sans-serif}
      aria-label="Buka WMS CIDAHU"
      title="Buka WMS CIDAHU"></a>
 </main>
+<script>
+  // Daftarkan service worker untuk mendukung instalasi PWA.
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./service-worker.js')
+        .catch(function (error) {
+          console.warn('PWA service worker gagal didaftarkan:', error);
+        });
+    });
+  }
+</script>
 </body>
 </html>
